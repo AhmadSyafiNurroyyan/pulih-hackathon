@@ -1,0 +1,19 @@
+# Ganti @username-... dengan username GitHub masing-masing.
+# Pemilik folder otomatis diminta review saat ada PR yang menyentuh foldernya.
+
+*                   @username-zulfan
+
+/app/web/           @username-zulfan
+/templates/         @username-zulfan
+/static/            @username-zulfan
+README.md           @username-zulfan
+
+/app/sms/           @username-anca
+/app/lokasi/        @username-anca
+/deploy/            @username-anca
+docker-compose.yml  @username-anca
+
+/app/magma/         @username-royan
+/app/perubahan/     @username-royan
+/worker/            @username-royan
+/app/db.py          @username-royan
