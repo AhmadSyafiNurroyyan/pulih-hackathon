@@ -6,9 +6,9 @@
   <header class="page-heading admin-village-heading">
     <div>
       <h1>Kondisi dusun</h1>
-      <p class="kecil">Desa {{ desa.nama|replace(' (fiktif)', '') }} · Catat laporan lapangan dari BPBD, TNI/Polri, relawan, atau perangkat desa.</p>
+      <p class="kecil">{{ desa.nama|replace(' (fiktif)', '') }} · Catat laporan lapangan dari BPBD, TNI/Polri, relawan, atau perangkat desa.</p>
     </div>
-    <a class="admin-public-link" href="/d/{{ desa.slug }}"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Lihat halaman warga</a>
+    <a class="admin-public-link" href="/d/{{ desa.slug }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Lihat halaman warga</a>
   </header>
 
   {% if pesan %}<p class="admin-feedback" role="status">{{ pesan }}</p>{% endif %}
@@ -43,7 +43,7 @@
             <select name="sumber_laporan">{% for s in SUMBER_LAPORAN %}<option>{{ s }}</option>{% endfor %}</select>
           </label>
           <label>Waktu laporan <input type="datetime-local" name="waktu_lapor"></label>
-          <label class="lebar">Catatan singkat <input name="catatan" maxlength="140" placeholder="Contoh: akses jalan tertutup material, tiga rumah rusak atap"></label>
+          <label class="lebar">Catatan singkat <input name="catatan" maxlength="140" placeholder="Contoh: akses tertutup material, tiga atap rumah rusak"></label>
           <button type="submit">Simpan laporan</button>
         </form>
       </section>
