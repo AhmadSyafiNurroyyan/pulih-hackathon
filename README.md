@@ -1,4 +1,15 @@
-# PULIH
+<div align="center">
+  <img src="app/static/pulih-logo.png" alt="Logo PULIH" width="280">
+  <h1>PULIH</h1>
+  <p><strong>Informasi resmi tetap sampai ke warga, bahkan saat internet terputus.</strong></p>
+  <p>
+    <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
+    <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white">
+    <img alt="Pengujian pytest" src="https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white">
+  </p>
+</div>
+
+---
 
 Layanan informasi resmi untuk warga dan pengungsi erupsi gunung api, dibuat untuk MAGMA API Hackathon 2026.
 Saat erupsi, informasi resminya sudah ada di MAGMA. PULIH memastikan informasi itu tetap sampai ke pengungsi,
@@ -28,6 +39,59 @@ Fitur pendukung:
   Kadus dengan pengingat dan pengalihan, Mode Toa jarak jauh, dan tautan pantau baca-saja untuk BPBD.
 
 > PULIH bukan kanal peringatan resmi PVMBG. Sumber informasi gunung api: MAGMA Indonesia, PVMBG.
+
+<details>
+<summary><strong>🧭 Jelajahi README</strong></summary>
+
+- [Cara mencoba (paling cepat)](#cara-mencoba-paling-cepat)
+- [Menjalankan secara manual](#menjalankan-secara-manual)
+- [Tech Stack](#-tech-stack)
+- [Pusat Kendali](#pusat-kendali)
+- [Skenario demo](#skenario-demo-naskah-video-3-menit)
+- [Perintah SMS](#perintah-sms)
+- [Mode data MAGMA](#mode-data-magma)
+- [Struktur kode](#struktur-kode)
+- [Keamanan](#keamanan)
+- [Komponen dan lisensi](#komponen-dan-lisensi)
+
+</details>
+
+## 🧰 Tech Stack
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/python" width="44" alt="Python"/><br/><sub><b>Python</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/fastapi" width="44" alt="FastAPI"/><br/><sub><b>FastAPI</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/sqlalchemy" width="44" alt="SQLAlchemy"/><br/><sub><b>SQLAlchemy</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/sqlite" width="44" alt="SQLite"/><br/><sub><b>SQLite</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/postgresql" width="44" alt="PostgreSQL"/><br/><sub><b>PostgreSQL</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/pytest" width="44" alt="pytest"/><br/><sub><b>pytest</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/javascript" width="44" alt="JavaScript"/><br/><sub><b>JavaScript</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/bootstrap" width="44" alt="Bootstrap"/><br/><sub><b>Bootstrap</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/leaflet" width="44" alt="Leaflet"/><br/><sub><b>Leaflet</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/chartdotjs" width="44" alt="Chart.js"/><br/><sub><b>Chart.js</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/docker" width="44" alt="Docker"/><br/><sub><b>Docker</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/podman" width="44" alt="Podman"/><br/><sub><b>Podman</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/caddy" width="44" alt="Caddy"/><br/><sub><b>Caddy</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/cloudflare" width="44" alt="Cloudflare"/><br/><sub><b>Cloudflare Tunnel</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.simpleicons.org/fedora" width="44" alt="Fedora"/><br/><sub><b>Fedora</b></sub></td>
+  </tr>
+</table>
+</div>
+
+| Lapisan | Teknologi | Peran |
+|---|---|---|
+| Backend | FastAPI, Pydantic, SQLAlchemy | API, validasi konfigurasi, dan akses data |
+| Penyimpanan | SQLite, PostgreSQL | Database lokal dan deployment |
+| Antarmuka | Jinja2, HTML, CSS, JavaScript | Halaman publik, panel admin, dan PWA |
+| Peta dan grafik | Leaflet, Chart.js, Bootstrap | Peta Pusat Kendali, grafik, dan komponen UI |
+| Pengujian | pytest, httpx | Pengujian backend dan endpoint |
+| Deployment | Docker Compose, Podman, Caddy, Cloudflare Tunnel | Kontainer, reverse proxy, dan akses tunnel |
 
 ## Cara mencoba (paling cepat)
 
