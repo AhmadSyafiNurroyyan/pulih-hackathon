@@ -3,10 +3,8 @@
 {% block kepala %}<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">{% endblock %}
 {% block isi %}
 <header class="page-heading">
-  <a class="back-link" href="/d/{{ desa.slug }}"><i class="bi bi-arrow-left" aria-hidden="true"></i>Halaman posko</a>
   <h1>Kartu rumah saya</h1>
   <p>Tandai lokasi rumah untuk melihat zona rawan bencana, jarak ke puncak, dan kabar posko.</p>
-  <p class="kecil">Lokasi rumah tersimpan di HP ini dan tidak dikirim ke server.</p>
 </header>
 
 <section class="kartu pilih-rumah">
@@ -33,5 +31,5 @@
     krbWms: {{ krb_wms_aktif()|tojson }},
   };
 </script>
-<script src="/static/kartu-rumah.js"></script>
+<script src="/static/kartu-rumah.js?v=kartu-rumah-3"></script>
 {% endblock %}

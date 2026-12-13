@@ -31,7 +31,7 @@
     });
     node.replaceWith(list);
   });
-  const mobile = matchMedia('(max-width: 760px)');
+  const mobile = matchMedia('(max-width: 1100px)');
   const updateMenu = open => {
     shell.classList.toggle('menu-terbuka', open && mobile.matches);
     shell.classList.toggle('menu-tertutup', !open && !mobile.matches);
@@ -41,6 +41,12 @@
   toggle?.addEventListener('click', () => updateMenu(mobile.matches ? !shell.classList.contains('menu-terbuka') : shell.classList.contains('menu-tertutup')));
   close?.addEventListener('click', () => updateMenu(false));
   mobile.addEventListener('change', () => updateMenu(!mobile.matches));
+  const rail = shell.querySelector('.side-rail');
+  document.addEventListener('click', event => {
+    if (!mobile.matches || !shell.classList.contains('menu-terbuka')) return;
+    if (rail?.contains(event.target) || toggle?.contains(event.target)) return;
+    updateMenu(false);
+  });
   searchToggle?.addEventListener('click', () => {
     search.hidden = !search.hidden;
     searchToggle.setAttribute('aria-expanded', String(!search.hidden));
@@ -81,6 +87,9 @@
       search.hidden = true;
       searchToggle?.setAttribute('aria-expanded', 'false');
       searchToggle?.focus();
+    } else if (event.key === 'Escape' && mobile.matches && shell.classList.contains('menu-terbuka')) {
+      updateMenu(false);
+      toggle?.focus();
     }
   });
 })();

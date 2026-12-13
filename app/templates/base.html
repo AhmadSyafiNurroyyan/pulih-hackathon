@@ -9,7 +9,7 @@
   <link rel="icon" href="/static/ikon.svg" type="image/svg+xml">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="/static/sigap.css?v=shared-pages-5">
+  <link rel="stylesheet" href="/static/sigap.css?v=shared-pages-16">
   {% block kepala %}{% endblock %}
 </head>
 {% set zona_halaman = desa.zona_waktu if desa else "Asia/Jakarta" %}
@@ -36,16 +36,17 @@
     <aside class="side-rail side-rail-staff" aria-label="Navigasi petugas">
       <div class="rail-drawer-head"><b>Menu</b><button type="button" class="rail-close" aria-label="Tutup menu" data-staff-menu-close><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
       <nav class="rail-nav">
-        <a href="/admin/desa/{{ desa.slug }}/dashboard"{% if request.url.path.endswith('/dashboard') %} aria-current="page"{% endif %}>Pusat kendali</a>
-        <a href="/admin/desa/{{ desa.slug }}/pengumuman"{% if request.url.path.endswith('/pengumuman') %} aria-current="page"{% endif %}>Pengumuman</a>
-        <a href="/admin/desa/{{ desa.slug }}/perubahan"{% if request.url.path.endswith('/perubahan') %} aria-current="page"{% endif %}>Pantau perubahan</a>
-        <a href="/admin/desa/{{ desa.slug }}"{% if request.url.path == '/admin/desa/' ~ desa.slug %} aria-current="page"{% endif %}>Kondisi dusun</a>
-        <a href="/admin/desa/{{ desa.slug }}/data"{% if request.url.path.endswith('/data') %} aria-current="page"{% endif %}>Data desa</a>
+        <a href="/admin/desa/{{ desa.slug }}/dashboard"{% if request.url.path.endswith('/dashboard') %} aria-current="page"{% endif %}><i class="bi bi-map" aria-hidden="true"></i>Pusat kendali</a>
+        <a href="/admin/desa/{{ desa.slug }}/pengumuman"{% if request.url.path.endswith('/pengumuman') %} aria-current="page"{% endif %}><i class="bi bi-megaphone" aria-hidden="true"></i>Pengumuman</a>
+        <a href="/admin/desa/{{ desa.slug }}/perubahan"{% if request.url.path.endswith('/perubahan') %} aria-current="page"{% endif %}><i class="bi bi-clock-history" aria-hidden="true"></i>Pantau perubahan</a>
+        <a href="/admin/desa/{{ desa.slug }}"{% if request.url.path == '/admin/desa/' ~ desa.slug %} aria-current="page"{% endif %}><i class="bi bi-houses" aria-hidden="true"></i>Kondisi dusun</a>
+        <a href="/admin/desa/{{ desa.slug }}/data"{% if request.url.path.endswith('/data') %} aria-current="page"{% endif %}><i class="bi bi-database" aria-hidden="true"></i>Data desa</a>
       </nav>
       <div class="rail-footer rail-footer-links">
-        <a href="/d/{{ desa.slug }}" target="_blank">Lihat halaman warga</a>
-        <a href="/d/{{ desa.slug }}/cetak" target="_blank">Lembar posko</a>
-        <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="tombol-kecil">Keluar</button></form>
+        <a href="/d/{{ desa.slug }}" target="_blank" rel="noopener"><i class="bi bi-house-door" aria-hidden="true"></i>Lihat halaman warga</a>
+        <a href="/d/{{ desa.slug }}/layar" target="_blank" rel="noopener"><i class="bi bi-tv" aria-hidden="true"></i>Mode layar posko</a>
+        <a href="/d/{{ desa.slug }}/cetak" target="_blank" rel="noopener"><i class="bi bi-printer" aria-hidden="true"></i>Lembar posko</a>
+        <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Keluar</button></form>
       </div>
     </aside>
     {% endif %}
@@ -69,8 +70,7 @@
       {% if panel_desa %}
       <header class="staff-topbar">
         <button type="button" class="public-menu-button" aria-label="Buka atau tutup menu" aria-expanded="true" data-staff-menu-toggle><i class="bi bi-list" aria-hidden="true"></i></button>
-        <a class="public-brand staff-brand" href="/admin/desa/{{ desa.slug }}/dashboard"><img src="/static/pulih-logo.png" alt="PULIH"><span>Panel petugas · {{ desa.nama }}</span></a>
-        <div class="staff-topbar-actions"><a href="/d/{{ desa.slug }}" target="_blank" rel="noopener">Lihat halaman warga <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+        <a class="public-brand staff-brand" href="/admin/desa/{{ desa.slug }}/dashboard"><img src="/static/pulih-logo.png" alt="PULIH"><span>Panel petugas {{ desa.nama|replace(' (fiktif)', '') }}</span></a>
       </header>
       {% endif %}
       <div class="notices">
@@ -87,18 +87,12 @@
       <main id="konten" class="wadah" tabindex="-1">
         {% block isi %}{% endblock %}
       </main>
-      <footer class="kaki">
-        {% if request.url.path == '/admin/login' %}
-        Status gunung api bersumber dari {{ SUMBER_RESMI }}. PULIH bukan kanal peringatan resmi.
-        {% else %}
-        Informasi gunung api dari {{ SUMBER_RESMI }}. Kabar dusun berasal dari {{ SUMBER_LAPANGAN }}. {{ DISCLAIMER }}
-        {% endif %}
-      </footer>
+      {% if request.url.path == '/admin/login' %}<footer class="kaki">Status gunung api bersumber dari {{ SUMBER_RESMI }}. PULIH bukan kanal peringatan resmi.</footer>{% endif %}
     </div>
   </div>
   <script src="/static/pulih.js" defer></script>
-  {% if desa and not jalur_petugas and not jalur_bpbd %}<script src="/static/warga-shell.js?v=posko-8" defer></script>{% endif %}
-  {% if panel_desa %}<script src="/static/staff-shell.js?v=staff-2" defer></script>{% endif %}
+  {% if desa and not jalur_petugas and not jalur_bpbd %}<script src="/static/warga-shell.js?v=posko-9" defer></script>{% endif %}
+  {% if panel_desa %}<script src="/static/staff-shell.js?v=staff-3" defer></script>{% endif %}
   {% block skrip %}{% endblock %}
 </body>
 </html>
