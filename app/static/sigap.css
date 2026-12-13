@@ -1702,9 +1702,6 @@ body.admin .tabel th, body.admin .tabel td { padding: 10px 12px; vertical-align:
 .lipat-warga > summary { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 14px; border: 1px solid #d7e3e2; border-radius: 10px; color: #115e59; font-weight: 600; cursor: pointer; }
 .lipat-warga[open] > summary { margin-bottom: 12px; }
 
-/* Login petugas: latar tenang yang sama dengan panel, tanpa gradasi */
-body.admin-login, .admin-login { background: #f8fafc !important; }
-body.admin-login .kartu, .admin-login .kartu { box-shadow: none; border: 1px solid #d7e3e2; }
 
 /* Kaki halaman warga: sumber + disclaimer selalu terlihat */
 .kaki-warga { max-width: 960px; margin: 8px auto 32px; padding: 16px 24px 0; border-top: 1px solid #d7e3e2; color: #64748b; font-size: .9rem; }
