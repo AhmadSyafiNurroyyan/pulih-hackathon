@@ -1659,3 +1659,55 @@ body.admin .admin-dusun-form > button:hover {
     width: 100%;
   }
 }
+/* Lembar Posko: kotak "Yang berubah" (Pantau Perubahan). Coret dan garis bawah tetap terbaca di cetak hitam putih. */
+.lembar-berubah { border: 2px solid var(--tinta); border-radius: 4px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; }
+.lembar-berubah h2 { font-size: 11pt; margin: 0 0 4px; }
+.lembar-berubah .pasangan { margin: 4px 0; font-size: 10.5pt; line-height: 1.35; }
+.lembar-berubah .kalimat-lama { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.lembar-berubah .kalimat-baru { text-decoration: underline; text-decoration-thickness: 1.5px; }
+.lembar-berubah.simulasi { border-style: dashed; }
+.label-simulasi-besar { font-size: 14pt; font-weight: 800; letter-spacing: .02em; margin: 0 0 4px; }
+
+/* Panel petugas: jejak kecepatan Pantau Perubahan */
+.jejak { font-variant-numeric: tabular-nums; font-size: .92rem; margin: 4px 0; }
+
+/* ---------- Penyelarasan panel petugas dengan halaman warga ----------
+   Satu bahasa visual: rel menu 280px, item aktif berlatar mint tanpa garis tepi,
+   tautan bantu berbingkai, tombol Keluar penuh berwarna teal. Sama persis dengan Pusat kendali. */
+body.admin .side-rail-staff { width: 280px; padding: 22px 10px 16px; border-right: 1px solid #d7e3e2; background: #fff; }
+body.admin .side-rail-staff .rail-nav { display: grid; gap: 4px; padding: 0; }
+body.admin .side-rail-staff .rail-nav a { display: flex; gap: 10px; min-height: 44px; align-items: center; padding: 10px 12px; border: 0; border-radius: 10px; color: #30343a; font-size: .95rem; font-weight: 500; }
+body.admin .side-rail-staff .rail-nav a i { width: 20px; flex: 0 0 20px; color: #64748b; text-align: center; }
+body.admin .side-rail-staff .rail-nav a:hover { background: #f1f6f5; color: #115e59; }
+body.admin .side-rail-staff .rail-nav a[aria-current="page"] { border: 0; background: #eaf5f4; color: #115e59; font-weight: 650; }
+body.admin .side-rail-staff .rail-nav a[aria-current="page"] i { color: #115e59; }
+body.admin .side-rail-staff .rail-footer { display: grid; gap: 6px; margin: auto 6px 0; padding: 12px 0 0; border-top: 0; }
+body.admin .side-rail-staff .rail-footer-links a { display: flex; gap: 10px; min-height: 42px; align-items: center; padding: 8px 12px; border: 1px solid #d7e3e2; border-radius: 10px; background: #fff; color: #115e59; font-size: .9rem; font-weight: 600; text-decoration: none; }
+body.admin .side-rail-staff .rail-footer-links a i { width: 20px; flex: 0 0 20px; color: #64748b; text-align: center; }
+body.admin .side-rail-staff .rail-footer-links a:hover { background: #f1f6f5; }
+body.admin .side-rail-staff .rail-footer-links form button { display: flex; width: 100%; gap: 10px; min-height: 44px; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #115e59; border-radius: 10px; background: #115e59; color: #fff; font-weight: 600; cursor: pointer; }
+body.admin .side-rail-staff .rail-footer-links form button:hover { background: #0b4a46; }
+body.admin .staff-topbar .staff-chips { display: flex; gap: 6px; margin-left: auto; padding-right: 18px; }
+body.admin .pk-lencana { padding: 4px 10px; border: 1px solid; border-radius: 8px; font-size: .78rem; font-weight: 650; }
+body.admin .pk-lencana.contoh { border-color: #debb97; background: #fff8ed; color: #5e3811; }
+body.admin .pk-lencana.fiktif { border-color: #b7c5c5; background: #f2f5f5; color: #64748b; }
+body.admin .banner-contoh, body.admin .banner-fiktif { display: none; }
+body.admin .pesan { margin: 16px 0 0; padding: 10px 14px; border: 1px solid #97ded9; border-radius: 10px; background: #fff; color: #30343a; }
+
+/* Tabel data desa: terbaca, bukan huruf 11px */
+body.admin .tabel { font-size: .9rem; }
+body.admin .tabel th { font-size: .8rem; }
+body.admin .tabel th, body.admin .tabel td { padding: 10px 12px; vertical-align: middle; }
+.lipat-warga { margin-top: 16px; }
+.lipat-warga > summary { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 14px; border: 1px solid #d7e3e2; border-radius: 10px; color: #115e59; font-weight: 600; cursor: pointer; }
+.lipat-warga[open] > summary { margin-bottom: 12px; }
+
+/* Login petugas: latar tenang yang sama dengan panel, tanpa gradasi */
+body.admin-login, .admin-login { background: #f8fafc !important; }
+body.admin-login .kartu, .admin-login .kartu { box-shadow: none; border: 1px solid #d7e3e2; }
+
+/* Kaki halaman warga: sumber + disclaimer selalu terlihat */
+.kaki-warga { max-width: 960px; margin: 8px auto 32px; padding: 16px 24px 0; border-top: 1px solid #d7e3e2; color: #64748b; font-size: .9rem; }
+.legenda { color: #64748b; font-size: .9rem; }
+.legenda del { color: #5e1d11; }
+.legenda ins { background: #eaf5f4; color: #115e59; text-decoration: underline; }

@@ -35,6 +35,7 @@
       <p><b>Jika tanpa internet:</b> SMS ke <b>{{ desa.nomor_sms or "nomor posko" }}</b>:
         <b>INFO {{ (r.gunung.nama if r.gunung else "")|upper }}</b>, <b>POSKO</b>, <b>DAFTAR {{ (r.gunung.nama if r.gunung else "")|upper }}</b>, <b>CEK DUSUN1</b>.</p>
     </div>
+    {% if mode == "contoh" or desa.fiktif %}<p class="banner banner-contoh">{% if mode == "contoh" %}Mode contoh: data MAGMA dari contoh dokumentasi API, bukan kondisi terkini.{% endif %} {% if desa.fiktif %}Desa fiktif, untuk demonstrasi.{% endif %}</p>{% endif %}
     {% if r.data_lama %}<p class="banner banner-lama">Data lama saat dicetak: status gunung terakhir diambil {{ r.gunung.fetched_at|lokal(zona) if r.gunung else "-" }}.</p>{% endif %}
 
     <section class="lembar-gunung">

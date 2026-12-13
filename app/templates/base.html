@@ -7,8 +7,8 @@
   <title>{% block judul %}PULIH{% endblock %}</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/static/ikon.svg" type="image/svg+xml">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="/static/sigap.css?v=shared-pages-18">
   {% block kepala %}{% endblock %}
 </head>
@@ -43,10 +43,10 @@
         <a href="/admin/desa/{{ desa.slug }}/data"{% if request.url.path.endswith('/data') %} aria-current="page"{% endif %}><i class="bi bi-database" aria-hidden="true"></i>Data desa</a>
       </nav>
       <div class="rail-footer rail-footer-links">
-        <a href="/d/{{ desa.slug }}" target="_blank" rel="noopener"><i class="bi bi-house-door" aria-hidden="true"></i>Lihat halaman warga</a>
         <a href="/d/{{ desa.slug }}/layar" target="_blank" rel="noopener"><i class="bi bi-tv" aria-hidden="true"></i>Mode layar posko</a>
+        <a href="/d/{{ desa.slug }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Lihat halaman warga</a>
         <a href="/d/{{ desa.slug }}/cetak" target="_blank" rel="noopener"><i class="bi bi-printer" aria-hidden="true"></i>Lembar posko</a>
-        <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Keluar</button></form>
+        <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Keluar</button></form>
       </div>
     </aside>
     {% endif %}
@@ -56,7 +56,7 @@
         <button type="button" class="public-menu-button" aria-label="Buka atau tutup menu" aria-expanded="true" data-menu-toggle><i class="bi bi-list" aria-hidden="true"></i></button>
         <a class="public-brand" href="/d/{{ desa.slug }}"><img src="/static/pulih-logo.png" alt="PULIH"><span>Informasi resmi untuk warga terdampak.</span></a>
         <div class="public-tools">
-          {% if mode == 'contoh' or desa.fiktif %}<span class="mode-chip">Mode uji</span>{% endif %}
+          {% if mode == 'contoh' or desa.fiktif %}<span class="mode-chip">Mode contoh</span>{% endif %}
           <button type="button" class="tool-button" aria-label="Cari isi halaman" aria-expanded="false" data-search-toggle><i class="bi bi-search" aria-hidden="true"></i></button>
           <a class="profile-button" href="/admin/login" aria-label="Masuk petugas"><i class="bi bi-person-fill" aria-hidden="true"></i></a>
         </div>
@@ -70,13 +70,15 @@
       {% if panel_desa %}
       <header class="staff-topbar">
         <button type="button" class="public-menu-button" aria-label="Buka atau tutup menu" aria-expanded="true" data-staff-menu-toggle><i class="bi bi-list" aria-hidden="true"></i></button>
-        <a class="public-brand staff-brand" href="/admin/desa/{{ desa.slug }}/dashboard"><img src="/static/pulih-logo.png" alt="PULIH"><span>Panel petugas {{ desa.nama|replace(' (fiktif)', '') }}</span></a>
+        <a class="public-brand staff-brand" href="/admin/desa/{{ desa.slug }}/dashboard"><img src="/static/pulih-logo.png" alt="PULIH"><span>Panel petugas · {{ desa.nama }}</span></a>
+        <div class="staff-chips">{% if mode == "contoh" %}<span class="pk-lencana contoh">Mode contoh</span>{% endif %}{% if desa.fiktif %}<span class="pk-lencana fiktif">Desa fiktif</span>{% endif %}</div>
       </header>
       {% endif %}
       <div class="notices">
         <div class="banner banner-offline" id="banner-offline" role="status" hidden>
           Tidak ada koneksi. Data terakhir diterima <b>{{ sekarang()|lokal(zona_halaman) }}</b>; kondisi terbaru bisa berbeda.
         </div>
+        {% if pesan and jalur_petugas %}<p class="pesan" role="status">{{ pesan }}</p>{% endif %}
         {% if mode == "contoh" and (jalur_petugas or jalur_bpbd) %}
         <div class="banner banner-contoh">Mode contoh · memakai data dokumentasi, bukan kondisi terkini.</div>
         {% endif %}
@@ -87,6 +89,7 @@
       <main id="konten" class="wadah" tabindex="-1">
         {% block isi %}{% endblock %}
       </main>
+      {% if desa and not jalur_petugas and not jalur_bpbd %}<footer class="kaki kaki-warga">Status gunung api: {{ SUMBER_RESMI }}. {{ DISCLAIMER }} Untuk keputusan mengungsi atau pulang, ikuti petugas dan pemerintah daerah.</footer>{% endif %}
       {% if request.url.path == '/admin/login' %}<footer class="kaki">Status gunung api bersumber dari {{ SUMBER_RESMI }}. PULIH bukan kanal peringatan resmi.</footer>{% endif %}
     </div>
   </div>

@@ -278,3 +278,11 @@ h3 { margin: 20px 0 8px; font-size: .95rem; font-weight: 600; }
   .pk-form-dua { grid-template-columns: 1fr; }
   .pk-form-dua button { grid-column: auto; }
 }
+
+/* Penyelarasan dengan halaman petugas lain (sigap.css): item menu dan tombol bawah sama persis. */
+.pk-sidebar nav a { font-size: .95rem; font-weight: 500; }
+.pk-sidebar nav a.aktif { font-weight: 650; }
+.pk-sidebar-footer a { min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); background: #fff; color: var(--teal); font-size: .9rem; font-weight: 600; }
+.pk-sidebar-footer form button { justify-content: center; min-height: 44px; border-color: var(--teal); background: var(--teal); color: #fff; font-weight: 600; }
+.pk-sidebar-footer form button i { color: #fff; }
+.pk-sidebar-footer form button:hover { background: #0b4a46; }

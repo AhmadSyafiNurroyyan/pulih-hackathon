@@ -21,7 +21,7 @@
   {% endif %}
 
   {% if r.rekomendasi and not ringkas %}
-  <details class="rekom" {% if buka_rekom is defined and buka_rekom %}open{% endif %}>
+  <details class="rekom" {% if buka_rekom is not defined or buka_rekom %}open{% endif %}>
     <summary>Rekomendasi PVMBG · terbit {{ r.rekomendasi.terbit|lokal(zona) }}</summary>
     <p class="teks-rekom">{{ r.rekomendasi.teks }}</p>
   </details>
@@ -33,5 +33,5 @@
     <span>Lihat apa yang berubah</span>
   </a>
   {% endif %}
-  <p class="sumber">Sumber: {{ SUMBER_RESMI }}.</p>
+  <p class="sumber">Sumber: {{ SUMBER_RESMI }}. {{ DISCLAIMER }}</p>
 </section>

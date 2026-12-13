@@ -14,3 +14,6 @@ Aturan lomba mewajibkan peserta mencantumkan penggunaan AI (Ketentuan Teknis bag
 | 11-12 Des 2026 | Anca | Claude | Uji dan perbaikan mode live: pengaman alamat API dan batas login 1x/jam, pesan galat server tersensor, skrip cek_magma, penggabungan VEN filter dan daftar VEN, rekomendasi tetap tampil bila satu sumber gagal | Anca |
 | 12 Des 2026 | Anca | Claude | Menyatukan kode Anca ke repo tim: format dan lint ruff sesuai CI, konfigurasi pyproject, penggabungan catatan AI, PROGRES-ANCA.md | Anca |
 | 12 Des 2026 | Codex (OpenAI) | Memindahkan dan merombak tampilan warga serta petugas; memperjelas microcopy tanpa mengubah isi resmi MAGMA atau fitur backend | Belum ditinjau |
+| 13 Des 2026 | Anca | Claude | Pantau Perubahan di semua jalur: SMS memuat kalimat lama dan baru yang berubah, kotak "Yang berubah" di Lembar Posko, jejak kecepatan di panel petugas, migrasi kolom untuk database lama, verifikasi tanda tangan webhook SMSGate, CODEOWNERS, panduan uji lapangan, beserta tes | Anca |
+| 13 Des 2026 | Anca | Claude | README: jalur informasi untuk pengungsi tanpa pulsa dan catatan bantuan operator | Anca |
+| 13 Des 2026 | Zulfan | Claude | Menyelaraskan panel petugas dengan desain warga Royan, mengembalikan disclaimer dan label mode contoh yang hilang, Bootstrap dan ikon disimpan di server sendiri (tanpa CDN), menggabungkan main terbaru | Tim |
