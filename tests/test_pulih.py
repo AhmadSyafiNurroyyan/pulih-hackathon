@@ -12,7 +12,7 @@ from app.config import Settings
 from app.db import Base
 from app.kabar import kabari_perubahan, pantau_gunung, pecah_sms
 from app.magma.client import MagmaClient, jarak_km
-from app.models import Pelanggan, Perubahan, Pesan
+from app.models import Admin, Desa, Pelanggan, Perubahan, Pesan, Petugas, Warga
 from app.pasca import DISCLAIMER, SUMBER_RESMI
 from app.perubahan import bandingkan, catat_versi, jejak, kalimat_berubah, kutipan, pecah_kalimat
 from app.seed import seed
@@ -34,6 +34,40 @@ def mem(s):
     with sessionmaker(bind=eng, expire_on_commit=False)() as d:
         seed(d, s)
         yield d
+
+
+def test_seed_production_membuat_desa_nyata_tanpa_data_demo():
+    from cryptography.fernet import Fernet
+
+    settings = Settings(
+        magma_mode="live",
+        magma_app_id="id-uji",
+        magma_secret_key="secret-uji",
+        fernet_key=Fernet.generate_key().decode(),
+        secret_key="x" * 48,
+        session_https_only=True,
+        admin_email="admin@uji.example",
+        admin_password="password-production-uji",
+        public_base_url="https://pulih.example",
+        seed_demo=False,
+        desa_slug="desa-uji",
+        desa_nama="Desa Uji",
+        desa_kode_gunung="SMR",
+    )
+    eng = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    Base.metadata.create_all(eng)
+    with sessionmaker(bind=eng, expire_on_commit=False)() as db:
+        seed(db, settings, include_demo=settings.seed_demo)
+        seed(db, settings, include_demo=settings.seed_demo)
+
+        desa = db.query(Desa).one()
+        assert desa.slug == "desa-uji"
+        assert desa.nama == "Desa Uji"
+        assert desa.fiktif is False
+        assert db.query(Admin).count() == 1
+        assert db.query(Petugas).count() == 0
+        assert db.query(Warga).count() == 0
+        assert db.query(Pelanggan).count() == 0
 
 
 # ---------- unit ----------

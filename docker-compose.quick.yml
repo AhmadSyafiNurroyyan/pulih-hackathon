@@ -1,0 +1,10 @@
+# Cloudflare Quick Tunnel gratis untuk demo. Hostname dapat berubah saat tunnel dibuat ulang.
+services:
+  web:
+    environment:
+      FORWARDED_ALLOW_IPS: "*"
+
+  cloudflared:
+    image: docker.io/cloudflare/cloudflared:2026.12.0
+    command: ["tunnel", "--no-autoupdate", "--url", "http://web:8000"]
+    restart: unless-stopped

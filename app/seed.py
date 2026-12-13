@@ -1,4 +1,4 @@
-"""Data awal: satu desa demo berlabel FIKTIF dan akun admin dari .env.
+"""Akun admin serta data demo atau profil desa production.
 
 Nomor HP demo sengaja TIDAK VALID (+6200000...), supaya tidak ada orang sungguhan yang menerima SMS
 kalau gateway sudah tersambung. Ganti dengan nomor HP uji tim lewat halaman Data Desa.
@@ -16,10 +16,29 @@ def _nomor(n: int) -> str:
     return f"+6200000{n:05d}"
 
 
-def seed(db: Session, s: Settings) -> None:
+def seed(db: Session, s: Settings, include_demo: bool = True) -> None:
     email = s.admin_email.strip().lower()
     if email and s.admin_password and not db.scalar(select(Admin).where(Admin.email == email)):
         db.add(Admin(email=email, password_hash=hash_password(s.admin_password)))
+
+    if not include_demo:
+        desa = db.scalar(select(Desa).where(Desa.slug == s.desa_slug))
+        if desa is None:
+            if db.scalar(select(Desa.id).limit(1)) is not None:
+                raise ValueError("Database production sudah berisi desa lain; periksa DESA_SLUG dan database.")
+            db.add(
+                Desa(
+                    slug=s.desa_slug,
+                    nama=s.desa_nama,
+                    kode_gunung=s.desa_kode_gunung,
+                    zona_waktu=s.desa_zona_waktu,
+                    fiktif=False,
+                )
+            )
+        elif desa.fiktif:
+            raise ValueError("DESA_SLUG production menunjuk ke desa fiktif; gunakan database production baru.")
+        db.commit()
+        return
 
     _pelanggan_uji(db)
     if db.scalar(select(Desa).where(Desa.slug == "desa-contoh")):

@@ -1,26 +1,77 @@
 services:
   web:
     build: .
-    env_file: .env
     environment:
       DATABASE_URL: postgresql+psycopg://sigap:${POSTGRES_PASSWORD}@db:5432/sigap
-      SESSION_HTTPS_ONLY: "true"
+      MAGMA_MODE: ${MAGMA_MODE:-contoh}
+      MAGMA_BASE_URL: ${MAGMA_BASE_URL:-https://vsi.esdm.go.id/data}
+      MAGMA_APP_ID: ${MAGMA_APP_ID:-}
+      MAGMA_SECRET_KEY: ${MAGMA_SECRET_KEY:-}
+      FERNET_KEY: ${FERNET_KEY:-}
+      POLL_SECONDS: ${POLL_SECONDS:-60}
+      STALE_SECONDS: ${STALE_SECONDS:-600}
+      SECRET_KEY: ${SECRET_KEY:-ganti-di-env}
+      SESSION_HTTPS_ONLY: ${SESSION_HTTPS_ONLY:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SMS_WEBHOOK_TOKEN: ${SMS_WEBHOOK_TOKEN:-}
+      SMSGATE_URL: ${SMSGATE_URL:-}
+      SMSGATE_USER: ${SMSGATE_USER:-}
+      SMSGATE_PASSWORD: ${SMSGATE_PASSWORD:-}
+      SMS_PER_MENIT: ${SMS_PER_MENIT:-30}
+      NTFY_URL: ${NTFY_URL:-}
+      ABSEN_MENIT: ${ABSEN_MENIT:-15}
+      TUGAS_MENIT: ${TUGAS_MENIT:-30}
       WORKER_EMBEDDED: "false"
+      SEED_DEMO: ${SEED_DEMO:-true}
+      DESA_SLUG: ${DESA_SLUG:-}
+      DESA_NAMA: ${DESA_NAMA:-}
+      DESA_KODE_GUNUNG: ${DESA_KODE_GUNUNG:-}
+      DESA_ZONA_WAKTU: ${DESA_ZONA_WAKTU:-Asia/Jakarta}
+      KRB_WMS_LAYER: ${KRB_WMS_LAYER:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+      LOKASI_PUBLIK_LIVE: ${LOKASI_PUBLIK_LIVE:-true}
     depends_on: [db]
     restart: unless-stopped
 
   worker:
     build: .
     command: ["python", "-m", "app.worker"]
-    env_file: .env
     environment:
       DATABASE_URL: postgresql+psycopg://sigap:${POSTGRES_PASSWORD}@db:5432/sigap
+      MAGMA_MODE: ${MAGMA_MODE:-contoh}
+      MAGMA_BASE_URL: ${MAGMA_BASE_URL:-https://vsi.esdm.go.id/data}
+      MAGMA_APP_ID: ${MAGMA_APP_ID:-}
+      MAGMA_SECRET_KEY: ${MAGMA_SECRET_KEY:-}
+      FERNET_KEY: ${FERNET_KEY:-}
+      POLL_SECONDS: ${POLL_SECONDS:-60}
+      STALE_SECONDS: ${STALE_SECONDS:-600}
+      SECRET_KEY: ${SECRET_KEY:-ganti-di-env}
+      SESSION_HTTPS_ONLY: ${SESSION_HTTPS_ONLY:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SMS_WEBHOOK_TOKEN: ${SMS_WEBHOOK_TOKEN:-}
+      SMSGATE_URL: ${SMSGATE_URL:-}
+      SMSGATE_USER: ${SMSGATE_USER:-}
+      SMSGATE_PASSWORD: ${SMSGATE_PASSWORD:-}
+      SMS_PER_MENIT: ${SMS_PER_MENIT:-30}
+      NTFY_URL: ${NTFY_URL:-}
+      ABSEN_MENIT: ${ABSEN_MENIT:-15}
+      TUGAS_MENIT: ${TUGAS_MENIT:-30}
       WORKER_EMBEDDED: "false"
+      SEED_DEMO: ${SEED_DEMO:-true}
+      DESA_SLUG: ${DESA_SLUG:-}
+      DESA_NAMA: ${DESA_NAMA:-}
+      DESA_KODE_GUNUNG: ${DESA_KODE_GUNUNG:-}
+      DESA_ZONA_WAKTU: ${DESA_ZONA_WAKTU:-Asia/Jakarta}
+      KRB_WMS_LAYER: ${KRB_WMS_LAYER:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+      LOKASI_PUBLIK_LIVE: ${LOKASI_PUBLIK_LIVE:-true}
     depends_on: [db, web]
     restart: unless-stopped
 
   db:
-    image: postgres:16
+    image: docker.io/library/postgres:16
     environment:
       POSTGRES_USER: sigap
       POSTGRES_DB: sigap

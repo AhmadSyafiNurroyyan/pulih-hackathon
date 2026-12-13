@@ -45,7 +45,8 @@ def _konteks(request: Request, db: Session, client: MagmaClient, slug: str, **ex
 
 @router.get("/", include_in_schema=False)
 def beranda():
-    return RedirectResponse("/d/desa-contoh")
+    slug = get_settings().desa_slug or "desa-contoh"
+    return RedirectResponse(f"/d/{slug}")
 
 
 @router.get("/d/{slug}", response_class=HTMLResponse)

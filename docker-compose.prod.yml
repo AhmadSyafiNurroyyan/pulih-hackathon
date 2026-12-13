@@ -1,0 +1,21 @@
+services:
+  web:
+    environment:
+      DATABASE_URL: postgresql+psycopg://pulih_app:${POSTGRES_PASSWORD}@db:5432/sigap
+      SESSION_HTTPS_ONLY: "true"
+      SEED_DEMO: "false"
+
+  worker:
+    environment:
+      DATABASE_URL: postgresql+psycopg://pulih_app:${POSTGRES_PASSWORD}@db:5432/sigap
+      SESSION_HTTPS_ONLY: "true"
+      SEED_DEMO: "false"
+
+  db:
+    environment:
+      POSTGRES_USER: pulih_admin
+      POSTGRES_DB: sigap
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+      APP_DB_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./db-init/10-create-app-role.sh:/docker-entrypoint-initdb.d/10-create-app-role.sh:ro,Z
