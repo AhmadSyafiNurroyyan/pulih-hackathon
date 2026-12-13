@@ -1,5 +1,6 @@
 """Admin desa: login dan input kondisi dusun dari laporan lapangan."""
 
+import logging
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -18,6 +19,8 @@ from app.pasca import KONDISI, SUMBER_LAPORAN, buat_ringkasan
 from app.web.common import ambil_desa, get_client, templates
 
 router = APIRouter(prefix="/admin")
+# Log audit: siapa, dari mana, berhasil atau tidak. Kata sandi tidak pernah dicatat.
+audit = logging.getLogger("sigap.audit")
 
 
 @router.get("/login", response_class=HTMLResponse)
@@ -34,16 +37,20 @@ def login(
     db: Session = Depends(get_db),
 ):
     cek_csrf(request, csrf)
-    kunci = f"{email.lower()}|{request.client.host if request.client else '-'}"
+    ip = request.client.host if request.client else "-"
+    kunci = f"{email.lower()}|{ip}"
     if not boleh_mencoba(kunci):
+        audit.warning("login diblokir (terlalu banyak percobaan) email=%r ip=%s", email.lower()[:80], ip)
         galat = "Terlalu banyak percobaan. Coba lagi 15 menit lagi."
     else:
         admin = db.scalar(select(Admin).where(Admin.email == email.lower()))
         if admin and cek_password(admin.password_hash, password):
             request.session.clear()
             request.session["admin"] = admin.email
+            audit.info("login berhasil email=%r ip=%s", admin.email, ip)
             return RedirectResponse("/admin", status_code=303)
         catat_gagal(kunci)
+        audit.warning("login gagal email=%r ip=%s", email.lower()[:80], ip)
         galat = "Email atau kata sandi salah."
     return templates.TemplateResponse(
         request, "admin/login.html", {"csrf": csrf_token(request), "galat": galat}, status_code=400
@@ -53,6 +60,7 @@ def login(
 @router.post("/logout")
 def logout(request: Request, csrf: str = Form("")):
     cek_csrf(request, csrf)
+    audit.info("logout email=%r", request.session.get("admin"))
     request.session.clear()
     return RedirectResponse("/admin/login", status_code=303)
 
