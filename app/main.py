@@ -2,7 +2,7 @@ import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -13,6 +13,14 @@ from app.web import admin, admin_aktivasi, admin_pulih, admin_setup, publik, pus
 from app.worker import jalan_terus
 
 ROOT = Path(__file__).parent
+
+HEADER_KEAMANAN = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(self)",
+    "Cross-Origin-Opener-Policy": "same-origin",
+}
 
 
 @asynccontextmanager
@@ -39,6 +47,16 @@ def create_app() -> FastAPI:
         same_site="lax",
         session_cookie="sigap_sesi",
     )
+
+    @app.middleware("http")
+    async def header_keamanan(request: Request, call_next):
+        resp = await call_next(request)
+        for k, v in HEADER_KEAMANAN.items():
+            resp.headers.setdefault(k, v)
+        if s.session_https_only:
+            resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+        return resp
+
     app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
     app.include_router(publik.router)
     app.include_router(admin.router)
