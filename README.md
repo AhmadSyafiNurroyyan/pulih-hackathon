@@ -291,6 +291,9 @@ Push dan pull request diperiksa oleh workflow `Security gate` (gitleaks, pip-aud
 | Ubin peta OpenStreetMap | - | ODbL, atribusi "© kontributor OpenStreetMap" |
 | Citra satelit Esri World Imagery (layanan, opsional) | - | Proprietary, syarat Esri; alternatif terbuka: pilihan Jalan/Gelap (OSM) sesuai Ketentuan 10.5 |
 | Huruf Archivo (disimpan di `app/static/vendor`) | 5.3.1 | SIL Open Font License 1.1 |
+| Bootstrap (disimpan di `app/static/vendor`) | 5.3.9 | MIT |
+| Bootstrap Icons (disimpan di `app/static/vendor`) | 1.13.2 | MIT |
+| Huruf Inter, Sora, Atkinson Hyperlegible, Barlow Condensed | - | SIL Open Font License 1.1, rincian di [docs/KOMPONEN_LISENSI.md](docs/KOMPONEN_LISENSI.md) |
 | PostgreSQL | 16 | PostgreSQL License |
 | Caddy | 2 | Apache-2.0 |
 | SMSGate untuk Android | sesuai yang dipasang | Apache-2.0 |
