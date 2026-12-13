@@ -13,8 +13,4 @@ Aturan lomba mewajibkan peserta mencantumkan penggunaan AI (Ketentuan Teknis bag
 | 10 Des 2026 | Anca | Claude | Menyesuaikan versi paket agar bisa dipasang di Python 3.10, menguji ulang di Python 3.10 dan 3.13, pip-audit ulang | Anca |
 | 11-12 Des 2026 | Anca | Claude | Uji dan perbaikan mode live: pengaman alamat API dan batas login 1x/jam, pesan galat server tersensor, skrip cek_magma, penggabungan VEN filter dan daftar VEN, rekomendasi tetap tampil bila satu sumber gagal | Anca |
 | 12 Des 2026 | Anca | Claude | Menyatukan kode Anca ke repo tim: format dan lint ruff sesuai CI, konfigurasi pyproject, penggabungan catatan AI, PROGRES-ANCA.md | Anca |
-| 13 Des 2026 | Anca | Claude | Pantau Perubahan di semua jalur: SMS memuat kalimat lama dan baru yang berubah, kotak "Yang berubah" di Lembar Posko, jejak kecepatan di panel petugas, migrasi kolom untuk database lama, verifikasi tanda tangan webhook SMSGate, CODEOWNERS, panduan uji lapangan, beserta tes | Anca |
-| 13 Des 2026 | Anca | Claude | README: jalur informasi untuk pengungsi tanpa pulsa dan catatan bantuan operator | Anca |
-| 13 Des 2026 | Anca | Claude | Konfigurasi deploy Render + Neon (render.yaml, penyesuaian alamat database dan alamat publik) beserta tes | Anca |
-| 13 Des 2026 | Anca | Claude | Merapikan riwayat commit repo pribadi (commit besar dipecah per bagian, tanggal asli dipertahankan), security gate GitHub Actions, Dependabot, SECURITY.md | Anca |
-| 13 Des 2026 | Anca | Claude | Penguatan keamanan: pesan galat publik, header keamanan, log audit login, tes keamanan, dokumen KEAMANAN.md, panduan dan konfigurasi server mini PC | Anca |
+| 12 Des 2026 | Codex (OpenAI) | Memindahkan dan merombak tampilan warga serta petugas; memperjelas microcopy tanpa mengubah isi resmi MAGMA atau fitur backend | Belum ditinjau |

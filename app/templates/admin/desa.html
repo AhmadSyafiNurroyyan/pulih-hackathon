@@ -2,8 +2,6 @@
 {% block judul %}Admin · {{ desa.nama }}{% endblock %}
 {% block kelas_body %}admin{% endblock %}
 {% block isi %}
-{% set aktif = "kondisi" %}
-{% include "admin/_nav.html" %}
 <p class="kecil">Tampilan untuk pengungsi:
   <a href="/d/{{ desa.slug }}" target="_blank">Halaman Posko</a> ·
   <a href="/d/{{ desa.slug }}/layar" target="_blank">Mode Layar Posko</a> ·

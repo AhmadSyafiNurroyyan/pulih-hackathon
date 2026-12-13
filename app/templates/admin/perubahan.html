@@ -2,8 +2,6 @@
 {% block judul %}Pantau Perubahan · {{ desa.nama }}{% endblock %}
 {% block kelas_body %}admin{% endblock %}
 {% block isi %}
-{% set aktif = "perubahan" %}
-{% include "admin/_nav.html" %}
 {% set zona = desa.zona_waktu %}
 <h1>Pantau Perubahan</h1>
 <p class="kecil">Server mengecek MAGMA tiap menit dan mencatat setiap versi baru status dan rekomendasi. Saat ada perubahan,

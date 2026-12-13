@@ -36,7 +36,7 @@
   };
   let dasarAktif = 'satelit';
   dasar.satelit.addTo(peta);
-  peta.fitBounds(INDONESIA, {paddingTopLeft: [360, 10], paddingBottomRight: [420, 10]});
+  peta.fitBounds(INDONESIA, {padding: [24, 24]});
 
   const g = {gunung: L.layerGroup().addTo(peta), gempa: L.layerGroup().addTo(peta), desa: L.layerGroup(), cincin: L.layerGroup(),
              pinDesa: L.layerGroup().addTo(peta), denyut: L.layerGroup()};
@@ -44,7 +44,7 @@
   // Lapisan KRB resmi lewat proksi server (aktif hanya di mode live dengan KRB_WMS_LAYER terisi).
   if (PK.krbWms) g.krb = L.tileLayer.wms('/peta/krb', {layers: 'krb', format: 'image/png', transparent: true, version: '1.1.1', opacity: .55,
     attribution: 'KRB: MAGMA Indonesia, PVMBG'});
-  const padding = () => innerWidth > 1100 ? {paddingTopLeft: [370, 30], paddingBottomRight: [430, 30]} : {padding: [20, 20]};
+  const padding = () => ({padding: [24, 24]});
 
   $$('[data-dasar]').forEach(b => b.addEventListener('click', () => {
     $$('[data-dasar]').forEach(x => x.classList.toggle('aktif', x === b));
@@ -389,9 +389,9 @@
   const grafik = {};
   function siapkanGrafik() {
     if (grafik.donat) return;
-    Chart.defaults.color = '#98a3af';
-    Chart.defaults.borderColor = 'rgba(255,255,255,.07)';
-    Chart.defaults.font.family = 'Archivo, system-ui, sans-serif';
+    Chart.defaults.color = '#64748b';
+    Chart.defaults.borderColor = '#e3e9e9';
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
     const leg = {labels: {boxWidth: 10, usePointStyle: true}};
     grafik.donat = new Chart($('#grafik-donat'), {type: 'doughnut',
       data: {labels: ['Sudah mengungsi', 'Minta jemput', 'Belum membalas'], datasets: [{data: [0, 0, 1], backgroundColor: [W.l[1], W.l[4], '#34414f'], borderWidth: 0}]},

@@ -7,16 +7,31 @@
   <title>Pusat Kendali · {{ desa.nama }}</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 27 L12 10 L20 10 L29 27 Z' fill='%23F0833A'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/static/pusat-kendali.css">
+  <link rel="stylesheet" href="/static/pusat-kendali.css?v=dashboard-5">
 </head>
-<body class="pk">
+<body class="pk admin-shell">
+
+<aside class="pk-sidebar" aria-label="Navigasi petugas">
+  <div class="pk-rail-head"><b>Menu</b><button type="button" aria-label="Tutup menu" data-staff-menu-close>×</button></div>
+  <nav>
+    <a class="aktif" href="/admin/desa/{{ desa.slug }}/dashboard" aria-current="page">Pusat Kendali</a>
+    <a href="/admin/desa/{{ desa.slug }}/pengumuman">Pengumuman</a>
+    <a href="/admin/desa/{{ desa.slug }}/perubahan">Pantau perubahan</a>
+    <a href="/admin/desa/{{ desa.slug }}">Kondisi dusun</a>
+    <a href="/admin/desa/{{ desa.slug }}/data">Data desa</a>
+  </nav>
+  <div class="pk-sidebar-footer">
+    <a href="/d/{{ desa.slug }}" target="_blank">Lihat halaman warga</a>
+    <a href="/d/{{ desa.slug }}/cetak" target="_blank">Lembar Posko</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Keluar</button></form>
+  </div>
+</aside>
 
 <header class="pk-atas">
+  <button type="button" class="pk-menu-toggle" aria-label="Buka atau tutup menu" aria-expanded="true" data-staff-menu-toggle>☰</button>
   <a class="pk-merek" href="/admin/desa/{{ desa.slug }}/dashboard">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 L12 10 L20 10 L29 27 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 6 q3 -3 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <span>PULIH</span>
+    <img src="/static/pulih-logo.png" alt="PULIH"><span>Panel petugas · {{ desa.nama }}</span>
   </a>
-  <span class="pk-desa">{{ desa.nama }}</span>
   <div class="pk-pandang" role="group" aria-label="Sudut pandang peta">
     <button type="button" data-pandang="indonesia">Indonesia</button>
     <button type="button" data-pandang="desa">Desa</button>
@@ -42,7 +57,11 @@
 
 {% if pesan %}<div class="pk-pesan" role="status">{{ pesan }}</div>{% endif %}
 
-<div id="peta" aria-label="Peta gunung api dan desa"></div>
+<main class="pk-dashboard container-fluid">
+<header class="pk-page-head">
+  <div><h1>Pusat Kendali</h1><p>Ringkasan kondisi gunung dan kesiapsiagaan {{ desa.nama }}.</p></div>
+  <a class="btn btn-success" href="/admin/desa/{{ desa.slug }}/pengumuman">Buat pengumuman</a>
+</header>
 
 <!-- Panel kiri: status resmi, gunung api nasional, situasi desa -->
 <aside class="pk-kiri">
@@ -69,7 +88,15 @@
   </section>
 </aside>
 
-<!-- Laci kanan -->
+<section class="pk-workspace" aria-label="Peta dan pemantauan desa">
+<div class="pk-map-wrap">
+  <div class="pk-map-head"><h2>Peta pemantauan</h2><div class="pk-pandang" role="group" aria-label="Sudut pandang peta">
+    <button type="button" data-pandang="indonesia" class="aktif">Indonesia</button><button type="button" data-pandang="desa">Desa</button>
+  </div></div>
+  <div id="peta" aria-label="Peta gunung api dan desa"></div>
+</div>
+
+<!-- Panel kanan -->
 <aside class="pk-laci" id="laci">
   <div class="pk-tab" role="tablist">
     <button role="tab" data-tab="linimasa" aria-selected="true">Linimasa</button>
@@ -147,6 +174,7 @@
     </div>
   </section>
 </aside>
+</section>
 
 <!-- Lapisan dan peta dasar -->
 <section class="pk-lapisan" aria-label="Lapisan peta">
@@ -164,9 +192,11 @@
 </section>
 
 <aside class="pk-detail" id="detail" hidden></aside>
+</main>
 
 <script src="/static/vendor/leaflet/leaflet.js"></script>
 <script src="/static/vendor/chartjs/chart.umd.min.js"></script>
+<script src="/static/staff-shell.js?v=staff-2" defer></script>
 <script>
   window.PK = {
     slug: {{ desa.slug|tojson }},

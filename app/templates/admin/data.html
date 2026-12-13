@@ -2,9 +2,6 @@
 {% block judul %}Data desa · {{ desa.nama }}{% endblock %}
 {% block kelas_body %}admin{% endblock %}
 {% block isi %}
-{% set aktif = "data" %}
-{% include "admin/_nav.html" %}
-
 <section class="kartu">
   <h2 class="judul-kartu">Profil desa</h2>
   <form method="post" action="/admin/desa/{{ desa.slug }}/data/desa" class="form-baris">
