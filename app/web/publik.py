@@ -1,5 +1,6 @@
 """Halaman publik PULIH. Tanpa login, ringan, dan tidak menyimpan lokasi rumah pengungsi."""
 
+import logging
 import re
 from pathlib import Path
 
@@ -13,13 +14,15 @@ from app.aturan import LABEL_KRB
 from app.config import get_settings
 from app.db import get_db
 from app.kabar import topik_ntfy
-from app.magma.client import MagmaClient, MagmaError, jarak_km
+from app.magma.client import PESAN_GALAT_PUBLIK, MagmaClient, MagmaError, jarak_km
 from app.models import Desa, Dusun, PerintahToa, utcnow
 from app.pasca import DISCLAIMER, SUMBER_RESMI, buat_ringkasan
 from app.pengumuman import BELUM_ADA_KEPULANGAN, LABEL_SUMBER, kepulangan_untuk, label
 from app.perubahan import riwayat
 from app.waktu import lokal
 from app.web.common import ambil_desa, get_client, qr_svg, templates
+
+log = logging.getLogger("sigap.publik")
 
 router = APIRouter()
 
@@ -145,7 +148,8 @@ def zona_rumah(
         if rk:
             hasil["rekomendasi"] = {"teks": rk.teks, "jenis": rk.jenis, "terbit": lokal(rk.terbit, zona)}
     except MagmaError as e:
-        hasil["galat_gunung"] = str(e)
+        log.warning("data gunung %s gagal diambil: %s", desa.kode_gunung, e)
+        hasil["galat_gunung"] = PESAN_GALAT_PUBLIK
     pulang = kepulangan_untuk(db, desa, dusun.id if dusun else None)
     hasil["kepulangan"] = [
         {

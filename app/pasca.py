@@ -3,15 +3,18 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from sqlalchemy.orm import Session
 
 from app.aturan import LABEL_KRB, Tindakan, tindakan_resmi
-from app.magma.client import MagmaClient, MagmaError, Rekomendasi, StatusGunung
+from app.magma.client import PESAN_GALAT_PUBLIK, MagmaClient, MagmaError, Rekomendasi, StatusGunung
 from app.models import Desa, Dusun, LaporanKondisi, Pengumuman, Perubahan, utcnow
 from app.waktu import as_utc
+
+log = logging.getLogger("sigap.pasca")
 
 SUMBER_RESMI = "MAGMA Indonesia, PVMBG"
 DISCLAIMER = "PULIH bukan kanal peringatan resmi PVMBG."
@@ -75,8 +78,9 @@ def buat_ringkasan(db: Session, client: MagmaClient, desa: Desa) -> Ringkasan:
     galat = None
     try:
         gunung = client.status_gunung(desa.kode_gunung)
-    except MagmaError as e:  # tampilkan apa adanya; jangan mengarang status
-        galat = str(e)
+    except MagmaError as e:  # jangan mengarang status; rincian galat hanya di log
+        log.warning("status %s gagal diambil: %s", desa.kode_gunung, e)
+        galat = PESAN_GALAT_PUBLIK
     if gunung is not None:  # bagian lain diambil terpisah: satu gagal tidak menghapus yang lain
         try:
             rekom = client.rekomendasi_terbaru(desa.kode_gunung, gunung.zona_waktu)

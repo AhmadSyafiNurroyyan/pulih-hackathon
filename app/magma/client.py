@@ -53,6 +53,10 @@ class MagmaError(RuntimeError):
     pass
 
 
+# Teks untuk pengunjung publik. Rincian galat hanya masuk log server dan panel petugas.
+PESAN_GALAT_PUBLIK = "Data MAGMA sedang tidak dapat diambil. Cek langsung di magma.esdm.go.id."
+
+
 class MagmaHTTPError(MagmaError):
     def __init__(self, pesan: str, status: int):
         super().__init__(pesan)
