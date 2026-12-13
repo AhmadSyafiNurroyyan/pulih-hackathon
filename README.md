@@ -248,7 +248,8 @@ Tes: `pytest -q`
 
 ## Keamanan
 
-Push dan pull request diperiksa oleh workflow `Security gate` (gitleaks, pip-audit, bandit, CodeQL). Rincian dan cara melapor ada di [SECURITY.md](SECURITY.md).
+Push dan pull request diperiksa oleh workflow `Security gate` (gitleaks, pip-audit, bandit, CodeQL). Rincian dan cara melapor ada di [SECURITY.md](SECURITY.md), model ancaman dan matriks hak akses di
+[docs/KEAMANAN.md](docs/KEAMANAN.md), panduan server sendiri di [docs/DEPLOY_MINIPC.md](docs/DEPLOY_MINIPC.md).
 
 ## Belum dikerjakan
 

@@ -19,6 +19,9 @@ Setiap push ke `main` dan setiap pull request menjalankan workflow `Security gat
 
 Job `Gerbang keamanan` merangkum semuanya dan dipakai sebagai syarat di aturan cabang `main`.
 
+Arsitektur, model ancaman, matriks hak akses, hasil uji, dan prosedur insiden ada di
+[docs/KEAMANAN.md](docs/KEAMANAN.md).
+
 ## Penanganan rahasia
 
 - Kredensial MAGMA, kunci Fernet, dan kata sandi admin hanya berada di variabel lingkungan server (`.env` tidak ikut git).
