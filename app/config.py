@@ -1,8 +1,11 @@
 """Konfigurasi aplikasi. Semua nilai rahasia dibaca dari environment / .env (aturan 2.5)."""
 
+import re
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import urlparse
 
+from cryptography.fernet import Fernet
 from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -51,6 +54,12 @@ class Settings(BaseSettings):
 
     # true = worker berjalan di dalam proses web (praktis untuk lokal). Produksi: kontainer worker terpisah.
     worker_embedded: bool = False
+    seed_demo: bool = True
+
+    desa_slug: str = ""
+    desa_nama: str = ""
+    desa_kode_gunung: str = ""
+    desa_zona_waktu: str = "Asia/Jakarta"
 
     # Nama layer KRB di GeoServer MAGMA (diberikan PVMBG lewat kanal resmi). Kosong = lapisan KRB tidak ditampilkan.
     krb_wms_layer: str = ""
@@ -77,6 +86,45 @@ class Settings(BaseSettings):
     def _alamat_render(self):
         if self.render_external_url and self.public_base_url == "http://localhost:8000":
             self.public_base_url = self.render_external_url
+        return self
+
+    @model_validator(mode="after")
+    def _production_siap(self):
+        if self.seed_demo:
+            return self
+
+        wajib = {
+            "ADMIN_EMAIL": self.admin_email,
+            "ADMIN_PASSWORD": self.admin_password,
+            "SECRET_KEY": self.secret_key,
+            "FERNET_KEY": self.fernet_key,
+            "DESA_SLUG": self.desa_slug,
+            "DESA_NAMA": self.desa_nama,
+            "DESA_KODE_GUNUNG": self.desa_kode_gunung,
+        }
+        kosong = [nama for nama, nilai in wajib.items() if not nilai.strip()]
+        if kosong:
+            raise ValueError(f"Konfigurasi production belum lengkap: {', '.join(kosong)}")
+        if self.magma_mode != "live" or not self.magma_app_id or not self.magma_secret_key:
+            raise ValueError("Production memerlukan MAGMA_MODE=live, MAGMA_APP_ID, dan MAGMA_SECRET_KEY")
+        if not self.session_https_only:
+            raise ValueError("SESSION_HTTPS_ONLY harus true di production")
+        magma = urlparse(self.magma_base_url)
+        if magma.scheme != "https" or not magma.netloc:
+            raise ValueError("MAGMA_BASE_URL harus URL HTTPS yang valid di production")
+        alamat = urlparse(self.public_base_url)
+        if alamat.scheme != "https" or not alamat.netloc:
+            raise ValueError("PUBLIC_BASE_URL harus URL HTTPS yang valid di production")
+        if len(self.secret_key) < 32 or len(self.admin_password) < 12:
+            raise ValueError("SECRET_KEY minimal 32 karakter dan ADMIN_PASSWORD minimal 12 karakter")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", self.desa_slug):
+            raise ValueError("DESA_SLUG hanya boleh berisi huruf kecil, angka, dan tanda hubung")
+        if not re.fullmatch(r"[A-Z]{2,5}", self.desa_kode_gunung):
+            raise ValueError("DESA_KODE_GUNUNG harus berupa kode MAGMA huruf kapital")
+        try:
+            Fernet(self.fernet_key.encode("ascii"))
+        except (UnicodeEncodeError, ValueError) as e:
+            raise ValueError("FERNET_KEY tidak valid") from e
         return self
 
     @field_validator("poll_seconds")

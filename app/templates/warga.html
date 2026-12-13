@@ -54,7 +54,7 @@
         <li class="info-row">
           <p class="judul-kabar">{{ k.title }}</p>
           <p class="kecil">{{ k.letter_number }} · {{ (k.date or "")[:10] }}</p>
-          {% if k.detail_url %}<a href="{{ k.detail_url }}" target="_blank" rel="noopener">Baca laporan lengkap</a>{% endif %}
+          <p class="kecil">Laporan lengkap tersedia di MAGMA Indonesia.</p>
         </li>
         {% endfor %}
       </ul>

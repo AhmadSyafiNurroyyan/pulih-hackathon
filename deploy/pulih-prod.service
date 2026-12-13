@@ -1,0 +1,15 @@
+[Unit]
+Description=PULIH demo Compose stack with Cloudflare Quick Tunnel
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=%h/apps/pulih
+ExecStartPre=/usr/bin/test -r %h/apps/pulih/.env
+ExecStart=/usr/bin/podman compose -p pulih-prod -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.quick.yml up -d web worker db cloudflared
+ExecStop=/usr/bin/podman compose -p pulih-prod -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.quick.yml stop web worker db cloudflared
+
+[Install]
+WantedBy=default.target

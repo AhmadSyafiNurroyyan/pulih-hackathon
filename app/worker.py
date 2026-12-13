@@ -130,6 +130,7 @@ if __name__ == "__main__":
 
     logging.basicConfig(level=logging.INFO)
     siapkan_skema(engine)
+    s = get_settings()
     with SessionLocal() as db:
-        seed(db, get_settings())
+        seed(db, s, include_demo=s.seed_demo)
     jalan_terus()

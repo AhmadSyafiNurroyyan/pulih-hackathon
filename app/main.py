@@ -30,7 +30,7 @@ async def lifespan(app: FastAPI):
     siapkan_skema(engine)
     s = get_settings()
     with SessionLocal() as db:
-        seed(db, s)
+        seed(db, s, include_demo=s.seed_demo)
     berhenti = threading.Event()
     worker = None
     if s.worker_embedded:

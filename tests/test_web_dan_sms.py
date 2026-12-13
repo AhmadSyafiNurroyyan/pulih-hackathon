@@ -17,6 +17,17 @@ def _wajib_atribusi(html: str):
     assert DISCLAIMER in html
 
 
+def test_beranda_mengarah_ke_desa_yang_dikonfigurasi(client, monkeypatch):
+    from app.config import Settings
+    from app.web import publik
+
+    monkeypatch.setattr(publik, "get_settings", lambda: Settings(desa_slug="sumberwuluh"))
+    response = client.get("/", follow_redirects=False)
+
+    assert response.status_code == 307
+    assert response.headers["location"] == "/d/sumberwuluh"
+
+
 def test_semua_halaman_publik_memuat_sumber_dan_disclaimer(client):
     for url in ["/d/desa-contoh", "/d/desa-contoh/dusun/DUSUN2", "/d/desa-contoh/layar", "/d/desa-contoh/cetak"]:
         r = client.get(url)
@@ -24,6 +35,28 @@ def test_semua_halaman_publik_memuat_sumber_dan_disclaimer(client):
         _wajib_atribusi(r.text)
         assert "Level III (Siaga)" in r.text  # label disalin persis dari MAGMA
         assert "mode contoh" in r.text.lower()
+
+
+def test_laporan_khusus_menampilkan_metadata_tanpa_tautan_eksternal(client, monkeypatch):
+    from app.magma.client import MagmaClient
+
+    laporan = {
+        "title": "Laporan aktivitas gunung",
+        "letter_number": "123.Lap/GL.03/BGL/2026",
+        "date": "2026-12-13T10:00:00Z",
+        "detail_url": "https://magma.example/press-release/laporan",
+    }
+    monkeypatch.setattr(MagmaClient, "laporan_khusus", lambda self, kode: [laporan])
+
+    response = client.get("/d/desa-contoh")
+
+    assert response.status_code == 200
+    assert laporan["title"] in response.text
+    assert laporan["letter_number"] in response.text
+    assert "2026-12-13" in response.text
+    assert "Laporan lengkap tersedia di MAGMA Indonesia." in response.text
+    assert laporan["detail_url"] not in response.text
+    assert "Baca laporan lengkap" not in response.text
 
 
 def _login(client):
