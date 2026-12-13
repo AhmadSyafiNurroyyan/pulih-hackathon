@@ -1,0 +1,16 @@
+# Tambahan untuk server sendiri (mis. mini PC) yang dibuka lewat Cloudflare Tunnel, tanpa port forwarding.
+# Jalankan: docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d web worker db cloudflared
+# (caddy tidak ikut dijalankan; tidak ada port yang dibuka ke luar.)
+services:
+  web:
+    environment:
+      # Satu-satunya jalan masuk adalah kontainer cloudflared di jaringan internal ini.
+      FORWARDED_ALLOW_IPS: "*"
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on: [web]
+    restart: unless-stopped
